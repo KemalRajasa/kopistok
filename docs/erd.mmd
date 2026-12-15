@@ -1,0 +1,68 @@
+erDiagram
+    roles ||--o{ users : "has"
+    categories ||--o{ items : "groups"
+    suppliers |o--o{ items : "default supplier of"
+    suppliers ||--o{ stock_ins : "delivers"
+    items ||--o{ stock_ins : "received in"
+    items ||--o{ stock_outs : "taken out in"
+    users ||--o{ stock_ins : "records"
+    users ||--o{ stock_outs : "records"
+
+    roles {
+        bigint id PK
+        varchar name UK "admin, staff, owner"
+    }
+
+    users {
+        bigint id PK
+        bigint role_id FK "restrict"
+        varchar name
+        varchar email UK
+        timestamp email_verified_at "nullable"
+        varchar password "bcrypt hash"
+        boolean is_active "default true"
+        varchar remember_token "nullable"
+    }
+
+    categories {
+        bigint id PK
+        varchar name UK
+    }
+
+    suppliers {
+        bigint id PK
+        varchar name
+        varchar phone "nullable"
+        text address "nullable"
+    }
+
+    items {
+        bigint id PK
+        bigint category_id FK "restrict"
+        bigint supplier_id FK "nullable, set null"
+        varchar code UK
+        varchar name
+        varchar unit "kg, g, L, ml, pcs, pack, box"
+        decimal stock "12,2 - changed only by stock in/out"
+        decimal min_stock "12,2 - low-stock threshold"
+    }
+
+    stock_ins {
+        bigint id PK
+        bigint item_id FK "restrict"
+        bigint user_id FK "restrict"
+        bigint supplier_id FK "restrict"
+        decimal qty "12,2"
+        decimal unit_price "12,2 - purchase cost"
+        date date "indexed"
+        varchar note "nullable"
+    }
+
+    stock_outs {
+        bigint id PK
+        bigint item_id FK "restrict"
+        bigint user_id FK "restrict"
+        decimal qty "12,2"
+        date date "indexed"
+        varchar note "nullable"
+    }
