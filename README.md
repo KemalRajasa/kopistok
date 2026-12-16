@@ -9,9 +9,10 @@ as a monolithic Laravel application.
 
 ## Team
 
-| Name | NRP | Role in project |
-|---|---|---|
-| <!-- fill in --> | | |
+| Name | NRP |
+|---|---|
+| Kemal Tangguh Aji Rajasa | 5025231263 |
+| M Rizal Febrianto | 5025231258 |
 
 ## Features
 
